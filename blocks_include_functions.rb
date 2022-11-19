@@ -1,0 +1,17 @@
+# Реализуйте функцию my_filter(), которая умеет фильтровать переданную на вход коллекцию по условию в блоке:
+
+coll = [1, 2, 3]
+my_filter(coll) { |v| v.even? } # [2]
+my_filter(coll) { |v| v.odd? } # [1, 3]
+
+# Примеры выше можно записать и так
+# & – преобразует символ в блок и передаст его как блок
+my_filter(coll, &:even?)
+my_filter(coll, &:odd?)
+
+
+# frozen_string_literal: true
+
+# BEGIN (write your solution here)
+
+# END
