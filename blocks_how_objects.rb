@@ -12,5 +12,10 @@ apply_blocks(5, [proc2, proc1]) # 11
 # frozen_string_literal: true
 
 # BEGIN (write your solution here)
-
+def apply_blocks(data, blocks)
+  blocks.each do |block|
+    data = block.call(data)
+  end
+  data
+end
 # END

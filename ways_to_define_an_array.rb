@@ -8,3 +8,8 @@ valid_date?('11-11-2011') # true
 valid_date?('13-11-2011') # true
 valid_date?('11-13-2011') # false
 valid_date?('55-11-2011') # false
+
+def valid_date?(date)
+  day, month, year = date.split('-').map(&:to_i)
+  (1..12).include?(month) && (1..31).include?(day)
+end

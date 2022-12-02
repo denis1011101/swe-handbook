@@ -13,10 +13,7 @@
 # changed — ключ присутствовал и в первом, и во втором объектах, но значения отличаются
 # unchanged — ключ присутствовал с одинаковыми значениями и в первом, и во втором объектах
 
-gen_diff(
-  { one: 'eon', two: 'two', four: true },
-  { two: 'own', zero: 4, four: true }
-);
+
 # {
 #   one: 'deleted',
 #   two: 'changed',
@@ -24,18 +21,23 @@ gen_diff(
 #   zero: 'added'
 # }
 
-def gen_diff(obj1, obj2)
-  obj1.merge(obj2) do |key, val1, val2|
-    if obj1.key?(key) && obj2.key?(key)
-      if val1 == val2
-        'unchanged'
+  def gen_diff(obj1, obj2)
+    obj1.merge(obj2) do |key, val1, val2|
+      if obj1.key?(key) && obj2.key?(key)
+        if val1 == val2
+          'unchanged'
+        else
+          'changed'
+        end
+      elsif obj1.key?(key)
+        'deleted'
       else
-        'changed'
+        'added'
       end
-    elsif obj1.key?(key)
-      'deleted'
-    else
-      'added'
     end
   end
-end
+
+puts gen_diff(
+     { one: 'eon', two: 'two', four: true },
+     { two: 'own', zero: 4, four: true }
+   )

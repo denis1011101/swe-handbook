@@ -28,7 +28,8 @@ get_men_count_by_year(users)
 # rubocop:disable Style/EachWithObject
 # BEGIN (write your solution here) (write your solution here)
 def get_men_count_by_year(users)
+  users.each_with_object({}) do |user, result|
 
+  end
 end
 # END
-# rubocop:enable Style/EachWithObject
