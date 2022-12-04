@@ -14,7 +14,7 @@ users = [
   { name: 'Edd', gender: 'male', birthday: '1973-11-03' }
 ]
 
-get_men_count_by_year(users)
+# get_men_count_by_year(users)
 # {
 #   '1973' => 3,
 #   '1963' => 1,
@@ -28,8 +28,28 @@ get_men_count_by_year(users)
 # rubocop:disable Style/EachWithObject
 # BEGIN (write your solution here) (write your solution here)
 def get_men_count_by_year(users)
-  users.each_with_object({}) do |user, result|
+  # Create an empty hash to store the counts
+  counts = {}
 
+  # Loop through the users
+  users.each do |user|
+    # Check if the user is male
+    if user[:gender] == "male"
+      # Get the year of birth
+      year = user[:birthday].split("-").first
+
+      # Increment the count for the year
+      if counts[year].nil?
+        counts[year] = 1
+      else
+        counts[year] += 1
+      end
+    end
   end
+
+  # Return the counts hash
+  counts
 end
-# END
+
+
+puts get_men_count_by_year(users)

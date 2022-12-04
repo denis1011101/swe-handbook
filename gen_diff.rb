@@ -21,21 +21,40 @@
 #   zero: 'added'
 # }
 
-  def gen_diff(obj1, obj2)
-    obj1.merge(obj2) do |key, val1, val2|
-      if obj1.key?(key) && obj2.key?(key)
-        if val1 == val2
-          'unchanged'
-        else
-          'changed'
-        end
-      elsif obj1.key?(key)
-        'deleted'
+def gen_diff(obj1, obj2)
+  # Create an empty result object
+  result = {}
+
+  # Get the keys from both objects
+  keys1 = obj1.keys
+  keys2 = obj2.keys
+
+  # Merge the keys from both objects
+  keys = keys1 | keys2
+
+  # Loop through the keys
+  keys.each do |key|
+    # Check if the key is in both objects
+    if keys1.include?(key) && keys2.include?(key)
+      # Check if the values are the same
+      if obj1[key] == obj2[key]
+        result[key] = "unchanged"
       else
-        'added'
+        result[key] = "changed"
       end
+    elsif keys1.include?(key)
+      # The key is only in obj1
+      result[key] = "deleted"
+    else
+      # The key is only in obj2
+      result[key] = "added"
     end
   end
+
+  # Return the result object
+  result
+end
+
 
 puts gen_diff(
      { one: 'eon', two: 'two', four: true },
