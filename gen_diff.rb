@@ -21,39 +21,23 @@
 #   zero: 'added'
 # }
 
-def gen_diff(obj1, obj2)
-  # Create an empty result object
-  result = {}
+# BEGIN (write your solution here)
+def gen_diff(first, second)
+  keys = first.keys | second.keys
 
-  # Get the keys from both objects
-  keys1 = obj1.keys
-  keys2 = obj2.keys
-
-  # Merge the keys from both objects
-  keys = keys1 | keys2
-
-  # Loop through the keys
-  keys.each do |key|
-    # Check if the key is in both objects
-    if keys1.include?(key) && keys2.include?(key)
-      # Check if the values are the same
-      if obj1[key] == obj2[key]
-        result[key] = "unchanged"
-      else
-        result[key] = "changed"
-      end
-    elsif keys1.include?(key)
-      # The key is only in obj1
-      result[key] = "deleted"
-    else
-      # The key is only in obj2
-      result[key] = "added"
-    end
+  keys.each_with_object({}) do |key, result|
+    status = if first.key?(key) && second.key?(key)
+               first[key] == second[key] ? 'unchanged' : 'changed'
+             elsif first.key?(key)
+               'deleted'
+             else
+               'added'
+             end
+    result[key] = status
   end
-
-  # Return the result object
-  result
 end
+# END
+
 
 
 puts gen_diff(
