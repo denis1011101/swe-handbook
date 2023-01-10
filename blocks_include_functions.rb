@@ -13,7 +13,7 @@ my_filter(coll, &:odd?)
 # frozen_string_literal: true
 
 # BEGIN (write your solution here)
-def my_filter(coll, &block)
-  coll.filter(&block)
+def my_filter(coll, &)
+  coll.filter(&)
 end
 # END
