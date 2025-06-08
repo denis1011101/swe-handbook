@@ -13,3 +13,8 @@ def valid_date?(date)
   day, month, year = date.split('-').map(&:to_i)
   (1..12).include?(month) && (1..31).include?(day)
 end
+
+def valid_date_two?(date)
+  d, m, y = date.split('-').map(&:to_i)
+  (1..12).include?(m) && (1..31).include?(d)
+end

@@ -55,6 +55,9 @@ arr = [{"a" => 10, "d" => 20, "e" => 30}, {"b" => 10, "k" => 20}, {"c" => 30}]
 puts arr.map(&:keys)
 puts arr.map(&:values).flatten.sum
 
+puts arr.map(&:keys)
+puts arr.map(&:values).flatten.sum
+
 all_keys = arr.flat_map(&:keys)
 puts all_keys
 
