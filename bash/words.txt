@@ -1,0 +1,4 @@
+Ruby is fun.
+Ruby is expressive.
+Bash is useful.
+Ruby and Bash are different.
